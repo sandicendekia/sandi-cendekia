@@ -1,4 +1,4 @@
-name: Deploy Sandicendekia Web to GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
@@ -10,11 +10,12 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Checkout repository
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Deploy to GitHub Pages
+      - name: Install and Deploy
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./web
+          cname: sandicendekia.web.app
