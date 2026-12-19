@@ -1,0 +1,8 @@
+# App / Android Ignores
+build/
+.gradle/
+.idea/
+local.properties
+*.iml
+.DS_Store
+Thumbs.db
