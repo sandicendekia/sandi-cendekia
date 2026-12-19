@@ -1,0 +1,14 @@
+[
+  {
+    "id": "q1",
+    "title": "Eksplorasi Titik Rintisan Peta",
+    "description": "Kunjungi pos pemeriksaan pertama di sekitar perkemahan Cendekia Haven.",
+    "reward": 50
+  },
+  {
+    "id": "q2",
+    "title": "Sandi Semangat Pagi",
+    "description": "Selesaikan latihan harian Dasa Darma dan pelajari nilai kesatriaan.",
+    "reward": 30
+  }
+]

@@ -1,0 +1,24 @@
+:root {
+  --bg: #f4efe3;
+  --paper: #fffdf7;
+  --paper-2: #faf4e6;
+  --ink: #241d18;
+  --muted: #66584c;
+  --wood: #5d4133;
+  --wood-dark: #422c21;
+  --forest: #2f5d46;
+  --forest-deep: #244a38;
+  --forest-dark: #193628;
+  --forest-soft: #e6f2eb;
+  --gold: #d99b26;
+  --gold-soft: #f6e7c2;
+  --crimson: #b63b34;
+  --line: #d9c8a8;
+  --tap: 56px;
+  --icon-sm: 24px;
+  --icon-md: 40px;
+  --icon-avatar: 72px;
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --shadow: 0 6px 0 rgba(93, 65, 51, 0.14), 0 14px 28px rgba(36, 29, 24, 0.08);
+}

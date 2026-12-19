@@ -1,0 +1,1370 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sandi Cendekia — Kelana Cita</title>
+  <meta name="theme-color" content="#5d4133" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4efe3;
+      --paper: #fffdf7;
+      --paper-2: #faf4e6;
+      --ink: #241d18;
+      --muted: #66584c;
+      --wood: #5d4133;
+      --wood-dark: #422c21;
+      --forest: #2f5d46;
+      --forest-deep: #244a38;
+      --forest-dark: #193628;
+      --forest-soft: #e6f2eb;
+      --gold: #d99b26;
+      --gold-soft: #f6e7c2;
+      --crimson: #b63b34;
+      --line: #d9c8a8;
+      --tap: 56px;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --shadow: 0 6px 0 rgba(93, 65, 51, 0.14), 0 14px 28px rgba(36, 29, 24, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: "Nunito", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 6%, rgba(217, 155, 38, 0.15), transparent 36%),
+        radial-gradient(circle at 90% 14%, rgba(47, 93, 70, 0.12), transparent 40%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .display-font {
+      font-family: "Fredoka", "Nunito", sans-serif;
+      letter-spacing: 0.01em;
+    }
+
+    /* Splash Screen */
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: linear-gradient(160deg, #244435 0%, #5d4133 65%, #3d2a20 100%);
+      color: #fff8e7;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+    .splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-box {
+      width: min(420px, 100%);
+      text-align: center;
+      padding: 28px 24px;
+      border-radius: 24px;
+      background: rgba(255, 253, 247, 0.12);
+      border: 2px solid rgba(246, 231, 194, 0.45);
+    }
+    .crest {
+      width: 82px;
+      height: 82px;
+      margin: 0 auto 14px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(145deg, #f3c869, var(--gold));
+      color: var(--wood-dark);
+      border: 3px solid #fff6dc;
+      box-shadow: 0 6px 0 rgba(42, 27, 19, 0.45);
+    }
+    .splash-progress {
+      margin-top: 18px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 248, 231, 0.22);
+      overflow: hidden;
+    }
+    .splash-progress > i {
+      display: block;
+      height: 100%;
+      width: 100%;
+      background: linear-gradient(90deg, var(--gold), #ffe39e);
+      animation: fillBar 0.8s ease-out forwards;
+    }
+    @keyframes fillBar {
+      from { transform: translateX(-85%); }
+      to { transform: translateX(0); }
+    }
+
+    /* Adaptive Binder Shell */
+    .shell {
+      display: grid;
+      grid-template-columns: 286px minmax(0, 1fr);
+      min-height: 100vh;
+      transition: grid-template-columns 0.24s ease;
+    }
+    .shell.collapsed {
+      grid-template-columns: 84px minmax(0, 1fr);
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, var(--forest-deep) 0%, var(--forest-dark) 100%);
+      color: #e9f4ee;
+      border-right: 4px solid var(--gold);
+      padding: 16px 14px;
+      z-index: 50;
+      overflow-y: auto;
+    }
+    .spine-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid rgba(233, 244, 238, 0.2);
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-badge {
+      width: 44px; height: 44px; flex-shrink: 0;
+      border-radius: 12px; display: grid; place-items: center;
+      background: var(--gold); color: var(--wood-dark);
+      font-family: "Fredoka", sans-serif; font-size: 1.1rem;
+      border: 2px solid #fff4d6;
+    }
+    .brand-title { font-weight: 800; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #f4faf7; }
+    .brand-sub { font-size: 0.76rem; color: #d6eadf; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .shell.collapsed .hide-when-collapsed { display: none; }
+    .shell.collapsed .spine-top { flex-direction: column; }
+
+    .icon-btn {
+      min-width: 44px; min-height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(217, 155, 38, 0.45);
+      background: rgba(233, 244, 238, 0.1);
+      color: #e9f4ee;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid; place-items: center;
+    }
+
+    .spine-label {
+      margin: 16px 6px 8px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #c5dfd1;
+      font-weight: 800;
+    }
+
+    .role-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 14px;
+      background: rgba(12, 28, 20, 0.42);
+      border: 1px solid rgba(217, 155, 38, 0.35);
+    }
+    .shell.collapsed .role-switch { grid-template-columns: 1fr; }
+    .role-btn {
+      min-height: 48px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: #e9f4ee;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .role-btn.active {
+      background: var(--gold);
+      color: var(--wood-dark);
+      box-shadow: 0 2px 0 rgba(20, 39, 29, 0.55);
+    }
+
+    .nav-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .nav-item {
+      min-height: var(--tap);
+      width: 100%;
+      border-radius: 14px;
+      border: 1.5px solid transparent;
+      background: rgba(233, 244, 238, 0.06);
+      color: #e9f4ee;
+      padding: 10px 14px;
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 0.96rem; text-align: left;
+      cursor: pointer;
+    }
+    .nav-item:hover {
+      background: rgba(47, 93, 70, 0.65);
+      border-color: rgba(217, 155, 38, 0.35);
+    }
+    .nav-item.active {
+      background: var(--forest);
+      color: #f7fbf8;
+      border-color: var(--gold);
+      box-shadow: 0 4px 0 rgba(15, 32, 24, 0.5), inset 0 0 0 1px rgba(217, 155, 38, 0.45);
+    }
+
+    .spine-foot {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(12, 28, 20, 0.38);
+      border: 1px solid rgba(217, 155, 38, 0.35);
+      color: #e9f4ee;
+      font-size: 0.84rem;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      background: rgba(16, 31, 24, 0.62);
+    }
+    .spine-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 14px;
+      border-bottom: 1.5px solid rgba(255, 248, 231, 0.18);
+    }
+    .brand-lockup { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-badge {
+      width: 44px; height: 44px; flex-shrink: 0;
+      border-radius: 12px; display: grid; place-items: center;
+      background: var(--gold); color: var(--wood-dark);
+      font-family: "Fredoka", sans-serif; font-size: 1.1rem;
+      border: 2px solid #fff4d6;
+    }
+    .brand-title { font-weight: 800; font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 0.76rem; color: #f4e0b1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .shell.collapsed .hide-when-collapsed { display: none; }
+    .shell.collapsed .spine-top { flex-direction: column; }
+
+    .icon-btn {
+      min-width: 44px; min-height: 44px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255, 248, 231, 0.28);
+      background: rgba(255, 248, 231, 0.12);
+      color: #fff8e7;
+      font-weight: 800;
+      cursor: pointer;
+      display: grid; place-items: center;
+    }
+
+    .spine-label {
+      margin: 16px 6px 8px;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #ebd2a2;
+      font-weight: 800;
+    }
+
+    .role-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.26);
+      border: 1px solid rgba(255, 248, 231, 0.15);
+    }
+    .shell.collapsed .role-switch { grid-template-columns: 1fr; }
+    .role-btn {
+      min-height: 48px;
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: #f7e8c8;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .role-btn.active {
+      background: var(--gold);
+      color: var(--wood-dark);
+      box-shadow: 0 2px 0 rgba(48, 30, 18, 0.4);
+    }
+
+    .nav-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .nav-item {
+      min-height: var(--tap);
+      width: 100%;
+      border-radius: 14px;
+      border: 1.5px solid transparent;
+      background: rgba(255, 248, 231, 0.06);
+      color: #fff8e7;
+      padding: 10px 14px;
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 0.96rem; text-align: left;
+      cursor: pointer;
+    }
+    .nav-item.active {
+      background: var(--paper);
+      color: var(--forest);
+      border-color: var(--gold);
+      box-shadow: 0 4px 0 rgba(25, 16, 11, 0.35);
+    }
+
+    .spine-foot {
+      margin-top: auto;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 248, 231, 0.16);
+      font-size: 0.84rem;
+    }
+
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 45;
+      background: rgba(26, 18, 13, 0.55);
+    }
+    .drawer-backdrop.open { display: block; }
+
+    .main-area {
+      min-width: 0;
+      padding: 20px clamp(14px, 3vw, 28px) 48px;
+    }
+
+    .mobile-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      border-radius: 16px;
+      background: var(--forest-deep);
+      color: #e9f4ee;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .binder-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 18px 22px;
+      border-radius: var(--radius-lg);
+      background: var(--paper);
+      border: 2px solid var(--line);
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+      position: relative;
+    }
+    .binder-head::before {
+      content: "";
+      position: absolute;
+      left: 0; top: 14px; bottom: 14px;
+      width: 8px;
+      border-radius: 0 8px 8px 0;
+      background: var(--forest);
+    }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      min-height: 38px; padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--gold-soft); color: #533607;
+      border: 1.5px solid #e0bd72;
+      font-weight: 800; font-size: 0.86rem;
+    }
+    .pill-forest {
+      background: var(--forest-soft); color: var(--forest);
+      border-color: #9ec6ae;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: clamp(16px, 2.4vw, 22px);
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .muted { color: var(--muted); font-size: 0.94rem; line-height: 1.45; }
+
+    .grid-auto {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+    label.field-label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.86rem;
+      color: var(--wood);
+      margin-bottom: 6px;
+    }
+    input, select, textarea {
+      width: 100%;
+      min-height: var(--tap);
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      border: 2px solid #cbb692;
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(47, 93, 70, 0.16);
+    }
+    textarea { min-height: 92px; resize: vertical; }
+
+    .btn {
+      min-height: var(--tap);
+      padding: 12px 18px;
+      border-radius: var(--radius-md);
+      border: 0;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .btn-forest { background: var(--forest); color: #fff; box-shadow: 0 4px 0 #1c3a2b; }
+    .btn-gold { background: var(--gold); color: var(--wood-dark); box-shadow: 0 4px 0 #9b6c12; }
+    .btn-ghost { background: var(--paper-2); color: var(--wood); border: 2px solid var(--wood); }
+    .btn-danger { background: #fff1f0; color: var(--crimson); border: 2px solid #e1a19d; }
+
+    .pos-card {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 14px 16px;
+      border-radius: var(--radius-md); border: 2px solid #e2d3b5; background: var(--paper-2);
+      margin-bottom: 10px;
+    }
+    .stat-box {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid #e2d3b5;
+      background: var(--paper-2);
+    }
+    .stat-val { font-family: "Fredoka", sans-serif; font-size: 1.5rem; color: var(--forest); }
+
+    .avatar-btn {
+      min-height: 112px;
+      border-radius: 16px;
+      border: 2px solid #cbb692;
+      background: var(--paper-2);
+      padding: 14px;
+      font-weight: 900; font-size: 1.04rem;
+      cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+    }
+    .avatar-btn.active {
+      border-color: var(--forest);
+      background: var(--forest-soft);
+      box-shadow: 0 0 0 3px rgba(47, 93, 70, 0.16);
+    }
+    .avatar-circle {
+      width: 54px; height: 54px; border-radius: 50%;
+      display: grid; place-items: center;
+      background: var(--gold); color: var(--wood-dark);
+      font-family: "Fredoka", sans-serif; font-size: 1.5rem;
+      border: 2px solid var(--wood);
+    }
+
+    .cbt-opt {
+      width: 100%; min-height: 62px; text-align: left;
+      padding: 14px 18px; margin-bottom: 10px;
+      border-radius: var(--radius-md); border: 2px solid #cbb692;
+      background: #fff; font-weight: 800; font-size: 1rem; cursor: pointer;
+    }
+    .cbt-opt.selected { border-color: var(--forest); background: var(--forest-soft); }
+
+    .darma-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 12px;
+    }
+    .darma-tile {
+      min-height: 108px; padding: 14px;
+      border-radius: 16px; border: 2px solid #dfd0b1;
+      background: var(--paper-2); text-align: left; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+    }
+    .darma-tile.done { border-color: var(--forest); background: var(--forest-soft); }
+    .darma-num { font-size: 0.78rem; font-weight: 900; color: var(--wood); }
+    .darma-name { font-family: "Fredoka", sans-serif; font-size: 1.06rem; }
+    .darma-desc { font-size: 0.8rem; color: var(--muted); line-height: 1.3; }
+
+    /* Import Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      display: none; place-items: center; padding: 18px;
+      background: rgba(25, 17, 12, 0.62);
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card {
+      width: min(560px, 100%);
+      background: var(--paper);
+      border: 2px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .toast {
+      position: fixed; right: 20px; bottom: 20px; z-index: 95;
+      max-width: min(420px, calc(100vw - 40px));
+      padding: 14px 18px; border-radius: 14px;
+      background: var(--wood-dark); color: #fff8e7;
+      border: 2px solid var(--gold); font-weight: 800;
+      opacity: 0; transform: translateY(12px); pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    video {
+      width: 100%; max-height: 290px; border-radius: 16px;
+      background: #1b1512; border: 2px solid var(--line);
+    }
+
+    @media (max-width: 900px) {
+      .shell, .shell.collapsed { grid-template-columns: minmax(0, 1fr); }
+      .sidebar {
+        position: fixed; left: 0; top: 0; bottom: 0;
+        width: min(304px, 86vw); height: 100vh;
+        transform: translateX(-105%); transition: transform 0.25s ease;
+      }
+      .sidebar.open { transform: translateX(0); }
+      .shell.collapsed .hide-when-collapsed { display: block; }
+      .shell.collapsed .role-switch { grid-template-columns: 1fr 1fr; }
+      .mobile-bar { display: flex; }
+      #collapseBtn { display: none; }
+      #closeDrawerBtn { display: grid; }
+    }
+    @media (min-width: 901px) {
+      #closeDrawerBtn { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash" class="splash" aria-hidden="true">
+    <div class="splash-box">
+      <div class="crest">
+        <svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+        </svg>
+      </div>
+      <div class="display-font" style="font-size:1.85rem;font-weight:700;">SANDI CENDEKIA</div>
+      <div style="color:#f5e2b5;font-weight:700;margin-top:4px;">Kelana Cita · Cendekia Haven</div>
+      <div class="splash-progress"><i></i></div>
+    </div>
+  </div>
+
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <div id="shell" class="shell">
+    <aside id="sidebar" class="sidebar" aria-label="Navigasi Utama">
+      <div class="spine-top">
+        <div class="brand-lockup">
+          <div class="brand-badge">SC</div>
+          <div class="hide-when-collapsed" style="min-width:0;">
+            <div class="brand-title">Sandi Cendekia</div>
+            <div class="brand-sub">Kelana Cita</div>
+          </div>
+        </div>
+        <button id="collapseBtn" type="button" class="icon-btn" aria-label="Lipat Sidebar">⟨</button>
+        <button id="closeDrawerBtn" type="button" class="icon-btn" aria-label="Tutup Menu">✕</button>
+      </div>
+
+      <div class="spine-label hide-when-collapsed">Mode Utama</div>
+      <div class="role-switch" role="tablist">
+        <button type="button" class="role-btn active" data-mode="admin">Admin / Guru</button>
+        <button type="button" class="role-btn" data-mode="game">Game</button>
+      </div>
+
+      <div id="navLabel" class="spine-label hide-when-collapsed">Menu Admin</div>
+      <nav id="navList" class="nav-list"></nav>
+
+      <div class="spine-foot hide-when-collapsed">
+        <div style="font-weight:800;color:#f7dfa3;" id="sideSchool">Kwartir Mandiri</div>
+        <div style="opacity:0.9;margin-top:2px;" id="sideMeta">Regu Mandiri · 0 Poin</div>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <div class="mobile-bar">
+        <button id="openDrawerBtn" type="button" class="icon-btn" aria-label="Buka Menu">☰</button>
+        <div style="font-weight:900;">Sandi Cendekia</div>
+        <span class="pill" id="mobileScore">0 Poin</span>
+      </div>
+
+      <header class="binder-head">
+        <div>
+          <span class="pill pill-forest" id="modeBadge">MODE ADMIN / GURU</span>
+          <h1 id="pageTitle" style="margin:8px 0 2px;font-size:1.55rem;">Bank Soal & Pos CBT</h1>
+          <div class="muted" id="pageSub">Kelola soal pilihan ganda, kunci jawaban, dan poin misi.</div>
+        </div>
+        <div class="row">
+          <span class="pill" id="topScore">0 Poin</span>
+          <span class="pill pill-forest" id="topRegu">Regu Mandiri</span>
+        </div>
+      </header>
+
+      <main id="views">
+        <!-- ADMIN 1: BANK SOAL & POS CBT -->
+        <section data-view="admin-soal">
+          <div class="card">
+            <div class="card-head">
+              <h2 id="editorHeading" style="margin:0;">Tambah Pos & Soal CBT</h2>
+              <button id="cancelEditBtn" type="button" class="btn btn-ghost" hidden>Batal Edit</button>
+            </div>
+            <div class="grid-auto" style="margin-bottom:12px;">
+              <div>
+                <label class="field-label" for="qTitle">Judul Pos</label>
+                <input id="qTitle" type="text" placeholder="Contoh: Pos 4 — Semaphore" />
+              </div>
+              <div>
+                <label class="field-label" for="qPts">Bobot Poin</label>
+                <input id="qPts" type="number" min="5" max="200" value="25" />
+              </div>
+            </div>
+            <div style="margin-bottom:12px;">
+              <label class="field-label" for="qText">Pertanyaan CBT</label>
+              <textarea id="qText" placeholder="Tulis pertanyaan untuk siswa..."></textarea>
+            </div>
+            <div class="grid-auto" style="margin-bottom:14px;">
+              <div>
+                <label class="field-label" for="opt0">Pilihan A</label>
+                <input id="opt0" type="text" placeholder="Jawaban A" />
+              </div>
+              <div>
+                <label class="field-label" for="opt1">Pilihan B</label>
+                <input id="opt1" type="text" placeholder="Jawaban B" />
+              </div>
+              <div>
+                <label class="field-label" for="opt2">Pilihan C</label>
+                <input id="opt2" type="text" placeholder="Jawaban C" />
+              </div>
+              <div>
+                <label class="field-label" for="ansIdx">Kunci Jawaban</label>
+                <select id="ansIdx">
+                  <option value="0">Pilihan A</option>
+                  <option value="1">Pilihan B</option>
+                  <option value="2">Pilihan C</option>
+                </select>
+              </div>
+            </div>
+            <button id="savePosBtn" type="button" class="btn btn-forest" style="width:100%;">Simpan Soal ke Bank</button>
+          </div>
+
+          <div class="card">
+            <h2 style="margin:0 0 12px;">Daftar Pos Aktif</h2>
+            <div id="adminPosList"></div>
+          </div>
+        </section>
+
+        <!-- ADMIN 2: REGU & NILAI -->
+        <section data-view="admin-regu" hidden>
+          <div class="card">
+            <h2 style="margin:0 0 12px;">Ringkasan Regu & Capaian</h2>
+            <div class="grid-auto" style="margin-bottom:16px;">
+              <div class="stat-box">
+                <div class="muted">Skor Regu</div>
+                <div class="stat-val" id="statScore">0</div>
+              </div>
+              <div class="stat-box">
+                <div class="muted">Pos CBT Tuntas</div>
+                <div class="stat-val" id="statPos">0/0</div>
+              </div>
+              <div class="stat-box">
+                <div class="muted">Sandi Darma</div>
+                <div class="stat-val" id="statDarma">0/10</div>
+              </div>
+              <div class="stat-box">
+                <div class="muted">Panen & Verifikasi</div>
+                <div class="stat-val" id="statHaven">0 · Belum</div>
+              </div>
+            </div>
+            <div class="row">
+              <button id="exportCsvBtn" type="button" class="btn btn-gold">Ekspor Nilai (CSV)</button>
+              <button id="resetProgressBtn" type="button" class="btn btn-danger">Reset Progres Siswa</button>
+              <button id="previewGameBtn" type="button" class="btn btn-forest">Buka Mode Game</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ADMIN 3: WHITE-LABEL & CADANGAN -->
+        <section data-view="admin-backup" hidden>
+          <div class="card">
+            <h2 style="margin:0 0 12px;">Identitas White-Label</h2>
+            <div class="grid-auto" style="margin-bottom:12px;">
+              <div>
+                <label class="field-label" for="cfgSchool">Nama Sekolah / Kwartir</label>
+                <input id="cfgSchool" type="text" placeholder="Contoh: SDN 1 Cendekia" />
+              </div>
+              <div>
+                <label class="field-label" for="cfgRegu">Nama Regu Default</label>
+                <input id="cfgRegu" type="text" placeholder="Contoh: Regu Harimau" />
+              </div>
+            </div>
+            <p class="muted" style="margin:0 0 14px;">
+              Branding &amp; Splash: aset visual mengikuti tema <strong>Sandi Cendekia</strong>. Untuk pembungkusan APK Android, arahkan start URL ke <code>?mode=game</code>.
+            </p>
+            <button id="saveCfgBtn" type="button" class="btn btn-forest">Simpan Identitas</button>
+          </div>
+
+          <div class="card">
+            <h2 style="margin:0 0 8px;">Cadangan &amp; Pemulihan Data</h2>
+            <p class="muted" style="margin:0 0 14px;">
+              Unduh berkas cadangan atau pulihkan bank soal dan progres dari berkas yang sudah disimpan.
+            </p>
+            <div class="row">
+              <button id="downloadJsonBtn" type="button" class="btn btn-gold">Unduh Cadangan (.json)</button>
+              <label class="btn btn-ghost" for="importFileInput" style="cursor:pointer;">Pilih Berkas Impor</label>
+              <input id="importFileInput" type="file" accept=".json,application/json" hidden />
+              <button id="openImportModalBtn" type="button" class="btn btn-ghost">Tempel Teks Cadangan</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- GAME 1: PETA & CBT -->
+        <section data-view="game-peta" hidden>
+          <div class="card">
+            <h2 style="margin:0 0 12px;">Pilih Avatar Penjelajah</h2>
+            <div class="grid-auto" style="margin-bottom:12px;">
+              <button type="button" class="avatar-btn" data-av="Budi">
+                <span class="avatar-circle">B</span>
+                <span>Budi</span>
+              </button>
+              <button type="button" class="avatar-btn" data-av="Siti">
+                <span class="avatar-circle">S</span>
+                <span>Siti</span>
+              </button>
+            </div>
+            <div class="muted" id="gameProfileInfo"></div>
+          </div>
+
+          <div class="card">
+            <h2 style="margin:0 0 12px;">Peta Pos Kelana Cita</h2>
+            <div id="gamePosList"></div>
+          </div>
+
+          <div id="cbtCard" class="card" hidden>
+            <div class="card-head">
+              <h2 id="cbtTitle" style="margin:0;">CBT Pos</h2>
+              <button id="closeCbtBtn" type="button" class="btn btn-ghost">Tutup</button>
+            </div>
+            <div id="cbtBody"></div>
+          </div>
+        </section>
+
+        <!-- GAME 2: SANDI DARMA -->
+        <section data-view="game-darma" hidden>
+          <div class="card">
+            <div class="card-head">
+              <h2 style="margin:0;">Sandi Darma (10 Nilai)</h2>
+              <span class="pill pill-forest" id="darmaPill">0 / 10 Tuntas</span>
+            </div>
+            <p class="muted" style="margin:0 0 14px;">Ketuk kartu untuk menandai capaian nilai (+10 poin) atau membatalkannya.</p>
+            <div id="darmaGrid" class="darma-grid"></div>
+          </div>
+        </section>
+
+        <!-- GAME 3: CENDEKIA HAVEN -->
+        <section data-view="game-haven" hidden>
+          <div class="card">
+            <h2 style="margin:0 0 8px;">Cendekia Haven</h2>
+            <p class="muted" id="havenSummary" style="margin:0 0 14px;"></p>
+            <div class="row" style="margin-bottom:14px;">
+              <button id="harvestBtn" type="button" class="btn btn-gold">+ Panen / Ternak (+5 Poin)</button>
+              <button id="manualVerifyBtn" type="button" class="btn btn-forest">Konfirmasi Manual</button>
+            </div>
+            <div class="row" style="margin-bottom:12px;">
+              <button id="camStartBtn" type="button" class="btn btn-ghost">Buka Kamera</button>
+              <button id="camStopBtn" type="button" class="btn btn-ghost">Tutup Kamera</button>
+            </div>
+            <video id="camVideo" playsinline muted hidden></video>
+            <div id="camStatus" class="muted" style="margin-top:10px;">Kamera siap atau gunakan konfirmasi manual jika izin ditolak.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Import JSON Modal -->
+  <div id="importModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="importModalTitle">
+    <div class="modal-card">
+      <div class="card-head">
+        <h2 id="importModalTitle" style="margin:0;">Impor Cadangan JSON</h2>
+        <button id="closeImportModalBtn" type="button" class="btn btn-ghost">Tutup</button>
+      </div>
+      <p class="muted" style="margin:0 0 10px;">Tempel isi cadangan yang valid untuk memulihkan bank soal, identitas, dan progres.</p>
+      <textarea id="importTextArea" placeholder='{"school":"...","pos":[...]}' style="margin-bottom:12px;"></textarea>
+      <div class="row">
+        <button id="applyImportBtn" type="button" class="btn btn-forest" style="flex:1;">Terapkan Cadangan</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "sandi_cendekia_state_v1";
+
+      const SANDI_DARMA = [
+        ["Sandi Iman", "Takwa kepada Tuhan Yang Maha Esa"],
+        ["Sandi Alam", "Cinta alam dan kasih sayang sesama manusia"],
+        ["Sandi Kesatria", "Patriot yang sopan dan kesatria"],
+        ["Sandi Musyawarah", "Patuh dan suka bermusyawarah"],
+        ["Sandi Tolong", "Rela menolong dan tabah"],
+        ["Sandi Karya", "Rajin, terampil, dan gembira"],
+        ["Sandi Hemat", "Hemat, cermat, dan bersahaja"],
+        ["Sandi Setia", "Disiplin, berani, dan setia"],
+        ["Sandi Amanah", "Bertanggung jawab dan dapat dipercaya"],
+        ["Sandi Hening", "Suci dalam pikiran, perkataan, dan perbuatan"]
+      ];
+
+      const NAV = {
+        admin: [
+          { id: "admin-soal", label: "Bank Soal & Pos CBT", sub: "Tambah, ubah, dan hapus soal pilihan ganda beserta bobot poin." },
+          { id: "admin-regu", label: "Regu & Nilai", sub: "Pantau ringkasan capaian, ekspor CSV, dan reset progres." },
+          { id: "admin-backup", label: "White-Label & Cadangan", sub: "Atur identitas sekolah, unduh cadangan, atau impor data." }
+        ],
+        game: [
+          { id: "game-peta", label: "Peta & CBT", sub: "Pilih avatar Budi atau Siti dan kerjakan misi pos." },
+          { id: "game-darma", label: "Sandi Darma", sub: "Tandai 10 nilai kepramukaan berawalan Sandi." },
+          { id: "game-haven", label: "Cendekia Haven", sub: "Kelola panen/ternak dan verifikasi aktivitas." }
+        ]
+      };
+
+      const defaultState = () => ({
+        school: "Kwartir Mandiri",
+        regu: "Regu Mandiri",
+        avatar: "Budi",
+        score: 0,
+        harvest: 0,
+        verified: false,
+        donePos: {},
+        doneDarma: {},
+        pos: [
+          { id: "pos-1", title: "Pos 1: Kompas & Arah", q: "Jarum kompas magnetik umumnya menunjuk ke arah...", opts: ["Utara", "Timur", "Selatan"], ans: 0, pts: 20 },
+          { id: "pos-2", title: "Pos 2: Sandi & Musyawarah", q: "Keputusan regu terbaik diambil melalui...", opts: ["Paksaan", "Musyawarah", "Diabaikan"], ans: 1, pts: 20 },
+          { id: "pos-3", title: "Pos 3: Cendekia Haven", q: "Pengelolaan sumber daya alam yang bijak bersifat...", opts: ["Boros", "Berkelanjutan", "Sembarangan"], ans: 1, pts: 30 }
+        ]
+      });
+
+      function sanitizeState(rawObj) {
+        const seed = defaultState();
+        const obj = rawObj && typeof rawObj === "object" ? rawObj : {};
+        const validPos = Array.isArray(obj.pos)
+          ? obj.pos
+              .filter((p) => p && typeof p.title === "string" && typeof p.q === "string" && Array.isArray(p.opts) && p.opts.length === 3)
+              .map((p, i) => ({
+                id: typeof p.id === "string" && p.id ? p.id : `pos-${Date.now()}-${i}`,
+                title: p.title.trim(),
+                q: p.q.trim(),
+                opts: p.opts.map((o) => String(o ?? "").trim()),
+                ans: [0, 1, 2].includes(Number(p.ans)) ? Number(p.ans) : 0,
+                pts: Math.max(5, Math.min(200, Number(p.pts) || 20))
+              }))
+          : [];
+
+        return {
+          school: typeof obj.school === "string" && obj.school.trim() ? obj.school.trim() : seed.school,
+          regu: typeof obj.regu === "string" && obj.regu.trim() ? obj.regu.trim() : seed.regu,
+          avatar: obj.avatar === "Siti" ? "Siti" : "Budi",
+          score: Math.max(0, Number(obj.score) || 0),
+          harvest: Math.max(0, Number(obj.harvest) || 0),
+          verified: Boolean(obj.verified),
+          donePos: obj.donePos && typeof obj.donePos === "object" ? { ...obj.donePos } : {},
+          doneDarma: obj.doneDarma && typeof obj.doneDarma === "object" ? { ...obj.doneDarma } : {},
+          pos: validPos.length ? validPos : seed.pos
+        };
+      }
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          return sanitizeState(raw ? JSON.parse(raw) : {});
+        } catch {
+          return defaultState();
+        }
+      }
+
+      let state = loadState();
+      const urlMode = new URLSearchParams(window.location.search).get("mode");
+      let currentMode = urlMode === "game" ? "game" : "admin";
+      let currentView = NAV[currentMode][0].id;
+      let editingPosId = null;
+      let activeCbtPos = null;
+      let selectedOpt = null;
+      let mediaStream = null;
+      let toastTimer = null;
+
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch {
+          toast("Gagal menyimpan ke penyimpanan lokal.");
+        }
+        render();
+      }
+
+      function closeDrawer() {
+        document.getElementById("sidebar").classList.remove("open");
+        document.getElementById("drawerBackdrop").classList.remove("open");
+      }
+
+      function setMode(mode) {
+        currentMode = mode === "game" ? "game" : "admin";
+        currentView = NAV[currentMode][0].id;
+        closeDrawer();
+        render();
+      }
+
+      function setView(viewId) {
+        currentView = viewId;
+        closeDrawer();
+        render();
+      }
+
+      function resetEditorForm() {
+        editingPosId = null;
+        document.getElementById("editorHeading").textContent = "Tambah Pos & Soal CBT";
+        document.getElementById("savePosBtn").textContent = "Simpan Soal ke Bank";
+        document.getElementById("cancelEditBtn").hidden = true;
+        ["qTitle", "qText", "opt0", "opt1", "opt2"].forEach((id) => (document.getElementById(id).value = ""));
+        document.getElementById("qPts").value = "25";
+        document.getElementById("ansIdx").value = "0";
+      }
+
+      function startEditPos(pos) {
+        editingPosId = pos.id;
+        document.getElementById("editorHeading").textContent = "Ubah Pos & Soal CBT";
+        document.getElementById("savePosBtn").textContent = "Perbarui Soal";
+        document.getElementById("cancelEditBtn").hidden = false;
+        document.getElementById("qTitle").value = pos.title;
+        document.getElementById("qPts").value = String(pos.pts);
+        document.getElementById("qText").value = pos.q;
+        document.getElementById("opt0").value = pos.opts[0] || "";
+        document.getElementById("opt1").value = pos.opts[1] || "";
+        document.getElementById("opt2").value = pos.opts[2] || "";
+        document.getElementById("ansIdx").value = String(pos.ans);
+        document.getElementById("qTitle").scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+
+      function renderNav() {
+        document.querySelectorAll(".role-btn").forEach((b) => b.classList.toggle("active", b.dataset.mode === currentMode));
+        document.getElementById("navLabel").textContent = currentMode === "admin" ? "Menu Admin" : "Menu Game";
+
+        const navList = document.getElementById("navList");
+        navList.innerHTML = "";
+        NAV[currentMode].forEach((item) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `nav-item ${currentView === item.id ? "active" : ""}`;
+          btn.textContent = item.label;
+          btn.onclick = () => setView(item.id);
+          navList.appendChild(btn);
+        });
+
+        const meta = NAV[currentMode].find((m) => m.id === currentView) || NAV[currentMode][0];
+        document.getElementById("modeBadge").textContent = currentMode === "admin" ? "MODE ADMIN / GURU" : "MODE GAME";
+        document.getElementById("pageTitle").textContent = meta.label;
+        document.getElementById("pageSub").textContent = meta.sub;
+
+        document.querySelectorAll("#views > section").forEach((sec) => {
+          sec.hidden = sec.dataset.view !== currentView;
+        });
+      }
+
+      function render() {
+        renderNav();
+
+        const posDone = state.pos.filter((p) => state.donePos[p.id]).length;
+        const darmaDone = Object.values(state.doneDarma).filter(Boolean).length;
+
+        document.getElementById("sideSchool").textContent = state.school;
+        document.getElementById("sideMeta").textContent = `${state.regu} · ${state.score} Poin`;
+        document.getElementById("topScore").textContent = `${state.score} Poin`;
+        document.getElementById("mobileScore").textContent = `${state.score} Poin`;
+        document.getElementById("topRegu").textContent = state.regu;
+
+        document.getElementById("cfgSchool").value = state.school;
+        document.getElementById("cfgRegu").value = state.regu;
+
+        document.getElementById("statScore").textContent = String(state.score);
+        document.getElementById("statPos").textContent = `${posDone}/${state.pos.length}`;
+        document.getElementById("statDarma").textContent = `${darmaDone}/10`;
+        document.getElementById("statHaven").textContent = `${state.harvest} · ${state.verified ? "OK" : "Belum"}`;
+
+        // Admin Pos List
+        const adminList = document.getElementById("adminPosList");
+        adminList.innerHTML = "";
+        state.pos.forEach((p, idx) => {
+          const item = document.createElement("div");
+          item.className = "pos-card";
+          item.innerHTML = `
+            <div style="min-width:0;flex:1;">
+              <strong>${p.title}</strong>
+              <div class="muted">${p.q} · Kunci: ${p.opts[p.ans]} · +${p.pts} poin</div>
+            </div>
+          `;
+          const actions = document.createElement("div");
+          actions.className = "row";
+
+          const editBtn = document.createElement("button");
+          editBtn.type = "button";
+          editBtn.className = "btn btn-ghost";
+          editBtn.textContent = "Ubah";
+          editBtn.onclick = () => startEditPos(p);
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger";
+          delBtn.textContent = "Hapus";
+          delBtn.onclick = () => {
+            if (state.pos.length <= 1) {
+              toast("Minimal harus ada 1 pos aktif.");
+              return;
+            }
+            const removed = state.pos.splice(idx, 1)[0];
+            delete state.donePos[removed.id];
+            if (editingPosId === removed.id) resetEditorForm();
+            saveState();
+            toast("Pos dihapus.");
+          };
+
+          actions.append(editBtn, delBtn);
+          item.appendChild(actions);
+          adminList.appendChild(item);
+        });
+
+        // Game Avatars & Pos
+        document.querySelectorAll(".avatar-btn").forEach((b) => b.classList.toggle("active", b.dataset.av === state.avatar));
+        document.getElementById("gameProfileInfo").textContent =
+          `Avatar aktif: ${state.avatar} · Regu: ${state.regu} · Pos tuntas: ${posDone}/${state.pos.length}.`;
+
+        const gameList = document.getElementById("gamePosList");
+        gameList.innerHTML = "";
+        state.pos.forEach((p) => {
+          const done = Boolean(state.donePos[p.id]);
+          const item = document.createElement("div");
+          item.className = "pos-card";
+          item.innerHTML = `
+            <div>
+              <strong>${p.title}</strong>
+              <div class="muted">${done ? "Tuntas" : "Belum dikerjakan"} · +${p.pts} poin</div>
+            </div>
+          `;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `btn ${done ? "btn-ghost" : "btn-gold"}`;
+          btn.textContent = done ? "Ulang CBT" : "Mulai CBT";
+          btn.onclick = () => openCbt(p);
+          item.appendChild(btn);
+          gameList.appendChild(item);
+        });
+
+        // 10 Sandi Darma
+        const darmaGrid = document.getElementById("darmaGrid");
+        darmaGrid.innerHTML = "";
+        SANDI_DARMA.forEach(([name, desc], idx) => {
+          const done = Boolean(state.doneDarma[idx]);
+          const tile = document.createElement("button");
+          tile.type = "button";
+          tile.className = `darma-tile ${done ? "done" : ""}`;
+          tile.innerHTML = `
+            <span class="darma-num">#${idx + 1} · ${done ? "TUNTAS" : "BELUM"}</span>
+            <span class="darma-name">${name}</span>
+            <span class="darma-desc">${desc}</span>
+          `;
+          tile.onclick = () => {
+            state.doneDarma[idx] = !done;
+            state.score = Math.max(0, state.score + (!done ? 10 : -10));
+            saveState();
+            toast(!done ? `${name} (+10 poin)` : `${name} dibatalkan.`);
+          };
+          darmaGrid.appendChild(tile);
+        });
+        document.getElementById("darmaPill").textContent = `${darmaDone} / 10 Tuntas`;
+
+        // Haven
+        document.getElementById("havenSummary").textContent =
+          `Panen/Ternak: ${state.harvest} unit · Status verifikasi: ${state.verified ? "Terverifikasi" : "Belum dikonfirmasi"}.`;
+      }
+
+      function openCbt(pos) {
+        activeCbtPos = pos;
+        selectedOpt = null;
+        const card = document.getElementById("cbtCard");
+        card.hidden = false;
+        document.getElementById("cbtTitle").textContent = pos.title;
+        const body = document.getElementById("cbtBody");
+        body.innerHTML = `<p style="font-size:1.05rem;font-weight:800;margin-top:0;">${pos.q}</p>`;
+
+        pos.opts.forEach((opt, i) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "cbt-opt";
+          btn.textContent = `${String.fromCharCode(65 + i)}. ${opt}`;
+          btn.onclick = () => {
+            selectedOpt = i;
+            body.querySelectorAll(".cbt-opt").forEach((el, idx) => el.classList.toggle("selected", idx === i));
+          };
+          body.appendChild(btn);
+        });
+
+        const submit = document.createElement("button");
+        submit.type = "button";
+        submit.className = "btn btn-forest";
+        submit.style.width = "100%";
+        submit.textContent = "Kirim Jawaban";
+        submit.onclick = () => {
+          if (selectedOpt === null) {
+            toast("Pilih salah satu jawaban terlebih dahulu.");
+            return;
+          }
+          if (selectedOpt === activeCbtPos.ans) {
+            if (!state.donePos[activeCbtPos.id]) {
+              state.donePos[activeCbtPos.id] = true;
+              state.score += activeCbtPos.pts;
+              saveState();
+            }
+            toast(`Benar! +${activeCbtPos.pts} poin.`);
+          } else {
+            toast("Belum tepat, coba periksa kembali.");
+          }
+        };
+        body.appendChild(submit);
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+
+      function applyImportedJson(rawText) {
+        try {
+          const parsed = JSON.parse(rawText);
+          if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+            toast("Format cadangan tidak valid.");
+            return;
+          }
+          state = sanitizeState(parsed);
+          resetEditorForm();
+          saveState();
+          document.getElementById("importModal").classList.remove("open");
+          toast("Cadangan berhasil dipulihkan.");
+        } catch {
+          toast("Gagal membaca JSON. Pastikan formatnya benar.");
+        }
+      }
+
+      // Events
+      document.querySelectorAll(".role-btn").forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
+      document.getElementById("collapseBtn").addEventListener("click", () => {
+        const shell = document.getElementById("shell");
+        shell.classList.toggle("collapsed");
+        document.getElementById("collapseBtn").textContent = shell.classList.contains("collapsed") ? "⟩" : "⟨";
+      });
+      document.getElementById("openDrawerBtn").addEventListener("click", () => {
+        document.getElementById("sidebar").classList.add("open");
+        document.getElementById("drawerBackdrop").classList.add("open");
+      });
+      document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+      document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+
+      document.getElementById("cancelEditBtn").addEventListener("click", resetEditorForm);
+      document.getElementById("savePosBtn").addEventListener("click", () => {
+        const title = document.getElementById("qTitle").value.trim();
+        const q = document.getElementById("qText").value.trim();
+        const opts = [0, 1, 2].map((i) => document.getElementById(`opt${i}`).value.trim());
+        const pts = Math.max(5, Math.min(200, Number(document.getElementById("qPts").value) || 20));
+        const ans = Number(document.getElementById("ansIdx").value);
+
+        if (!title || !q || opts.some((o) => !o)) {
+          toast("Lengkapi judul, pertanyaan, dan tiga pilihan jawaban.");
+          return;
+        }
+
+        if (editingPosId) {
+          state.pos = state.pos.map((p) => (p.id === editingPosId ? { ...p, title, q, opts, ans, pts } : p));
+          resetEditorForm();
+          saveState();
+          toast("Soal CBT diperbarui.");
+        } else {
+          state.pos.push({ id: `pos-${Date.now()}`, title, q, opts, ans, pts });
+          resetEditorForm();
+          saveState();
+          toast("Soal CBT ditambahkan.");
+        }
+      });
+
+      document.getElementById("exportCsvBtn").addEventListener("click", () => {
+        const posDone = state.pos.filter((p) => state.donePos[p.id]).length;
+        const darmaDone = Object.values(state.doneDarma).filter(Boolean).length;
+        const rows = [
+          ["Sekolah", "Regu", "Avatar", "Skor", "Pos Tuntas", "Total Pos", "Sandi Darma", "Panen", "Terverifikasi"],
+          [state.school, state.regu, state.avatar, state.score, posDone, state.pos.length, `${darmaDone}/10`, state.harvest, state.verified ? "Ya" : "Tidak"]
+        ];
+        const csv = rows.map((r) => r.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+        const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "sandi-cendekia-rekap.csv";
+        a.click();
+        URL.revokeObjectURL(url);
+        toast("Rekap CSV diunduh.");
+      });
+
+      document.getElementById("resetProgressBtn").addEventListener("click", () => {
+        state.score = 0;
+        state.harvest = 0;
+        state.verified = false;
+        state.donePos = {};
+        state.doneDarma = {};
+        document.getElementById("cbtCard").hidden = true;
+        saveState();
+        toast("Progres siswa direset.");
+      });
+      document.getElementById("previewGameBtn").addEventListener("click", () => setMode("game"));
+
+      document.getElementById("saveCfgBtn").addEventListener("click", () => {
+        state.school = document.getElementById("cfgSchool").value.trim() || "Kwartir Mandiri";
+        state.regu = document.getElementById("cfgRegu").value.trim() || "Regu Mandiri";
+        saveState();
+        toast("Identitas white-label disimpan.");
+      });
+
+      document.getElementById("downloadJsonBtn").addEventListener("click", () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "sandi-cendekia-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+        toast("Cadangan JSON diunduh.");
+      });
+
+      document.getElementById("importFileInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => applyImportedJson(String(reader.result || ""));
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("openImportModalBtn").addEventListener("click", () => {
+        document.getElementById("importTextArea").value = "";
+        document.getElementById("importModal").classList.add("open");
+      });
+      document.getElementById("closeImportModalBtn").addEventListener("click", () => {
+        document.getElementById("importModal").classList.remove("open");
+      });
+      document.getElementById("applyImportBtn").addEventListener("click", () => {
+        applyImportedJson(document.getElementById("importTextArea").value);
+      });
+
+      document.querySelectorAll(".avatar-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          state.avatar = b.dataset.av;
+          saveState();
+          toast(`Avatar ${state.avatar} dipilih.`);
+        });
+      });
+
+      document.getElementById("closeCbtBtn").addEventListener("click", () => {
+        document.getElementById("cbtCard").hidden = true;
+      });
+      document.getElementById("harvestBtn").addEventListener("click", () => {
+        state.harvest += 1;
+        state.score += 5;
+        saveState();
+        toast("Panen/Ternak +1 (+5 poin).");
+      });
+      document.getElementById("manualVerifyBtn").addEventListener("click", () => {
+        state.verified = true;
+        saveState();
+        toast("Aktivitas dikonfirmasi manual.");
+      });
+
+      document.getElementById("camStartBtn").addEventListener("click", async () => {
+        const video = document.getElementById("camVideo");
+        const status = document.getElementById("camStatus");
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+          status.textContent = "Kamera tidak didukung di browser ini. Gunakan Konfirmasi Manual.";
+          return;
+        }
+        try {
+          mediaStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+          video.srcObject = mediaStream;
+          video.hidden = false;
+          await video.play();
+          status.textContent = "Kamera aktif untuk verifikasi lapangan.";
+        } catch {
+          status.textContent = "Izin kamera ditolak atau tidak tersedia. Gunakan Konfirmasi Manual.";
+        }
+      });
+
+      document.getElementById("camStopBtn").addEventListener("click", () => {
+        if (mediaStream) {
+          mediaStream.getTracks().forEach((t) => t.stop());
+          mediaStream = null;
+        }
+        const video = document.getElementById("camVideo");
+        video.hidden = true;
+        document.getElementById("camStatus").textContent = "Kamera ditutup.";
+      });
+
+      render();
+      setTimeout(() => document.getElementById("splash").classList.add("hide"), 800);
+    })();
+  </script>
+</body>
+</html>

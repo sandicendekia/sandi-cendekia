@@ -1,0 +1,26 @@
+[
+  {
+    "id": "pos-1",
+    "title": "Pos 1: Kompas & Arah",
+    "q": "Jarum kompas magnetik umumnya menunjuk ke arah...",
+    "opts": ["Utara", "Timur", "Selatan"],
+    "ans": 0,
+    "pts": 20
+  },
+  {
+    "id": "pos-2",
+    "title": "Pos 2: Sandi & Musyawarah",
+    "q": "Keputusan regu terbaik diambil melalui...",
+    "opts": ["Paksaan", "Musyawarah", "Diabaikan"],
+    "ans": 1,
+    "pts": 20
+  },
+  {
+    "id": "pos-3",
+    "title": "Pos 3: Cendekia Haven",
+    "q": "Pengelolaan sumber daya alam yang bijak bersifat...",
+    "opts": ["Boros", "Berkelanjutan", "Sembarangan"],
+    "ans": 1,
+    "pts": 30
+  }
+]
